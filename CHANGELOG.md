@@ -2,6 +2,10 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [1.0.1] - 2026-12-01
+### Corregido
+- CI: el resumen de resultados pasa a un script (`.github/scripts/karate_summary.py`) y el workflow queda mas simple.
+
 ## [1.0.0] - 2026-12-01
 ### Agregado
 - README completo (stack, estructura, ejecucion por SO, tags, entorno, reportes, CI, cobertura).

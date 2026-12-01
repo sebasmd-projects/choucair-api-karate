@@ -35,32 +35,7 @@ jobs:
 
       - name: Publicar resumen
         if: always()
-        run: |
-          {
-            echo "## Resultados de Karate"
-            f=build/karate-reports/karate-summary-json.txt
-            if [ -f "$f" ]; then
-              python3 - "$f" <<'PY'
-          import json, sys
-          d = json.load(open(sys.argv[1]))
-          print("")
-          print("| Metrica | Valor |")
-          print("|---|---|")
-          print("| Features ejecutados | %d |" % (d.get("featuresPassed", 0) + d.get("featuresFailed", 0)))
-          print("| Escenarios exitosos | %d |" % d.get("scenariosPassed", 0))
-          print("| Escenarios fallidos | %d |" % d.get("scenariosfailed", 0))
-          print("| Entorno | %s |" % d.get("env", ""))
-          print("| Tiempo total (ms) | %d |" % d.get("elapsedTime", 0))
-          print("")
-          print("| Feature | Exitosos | Fallidos |")
-          print("|---|---|---|")
-          for x in d.get("featureSummary", []):
-              print("| %s | %s | %s |" % (x.get("packageQualifiedName", x.get("name", "")), x.get("passedCount", 0), x.get("failedCount", 0)))
-          PY
-            else
-              echo "No se genero el resumen de Karate."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: python3 .github/scripts/karate_summary.py >> "$GITHUB_STEP_SUMMARY"
 
       - name: Subir reportes
         if: always()
