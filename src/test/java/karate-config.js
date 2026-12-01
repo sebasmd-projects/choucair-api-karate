@@ -2,9 +2,20 @@ function fn() {
   var env = karate.env || 'dev';
   karate.log('karate.env =', env);
 
+  // Configuracion por ambiente (dev por defecto). Dev y qa apuntan al mismo
+  // servicio publico de demostracion, pero la estructura queda lista para separarlos.
+  var envConfig = {
+    dev: { baseUrl: 'https://restful-booker.herokuapp.com' },
+    qa:  { baseUrl: 'https://restful-booker.herokuapp.com' }
+  };
+  if (!envConfig[env] && env !== 'local') {
+    karate.log('Ambiente desconocido "' + env + '", se usa dev');
+  }
+  var selected = envConfig[env] || envConfig.dev;
+
   var config = {
     env: env,
-    baseUrl: 'https://restful-booker.herokuapp.com',
+    baseUrl: selected.baseUrl,
     credentials: { username: 'admin', password: 'password123' },
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
   };

@@ -2,6 +2,15 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [1.1.0] - 2026-12-01
+### Agregado
+- Workflow `workflow_dispatch` con parametros `tags` (vacio = todas) y `environment` (dev/qa), pasados como `karate.options` y `karate.env`.
+- Paso "Información del ambiente" (Java, Gradle, SO) y ejecucion con `--no-daemon`.
+- Tabla "Dependencias" en el README con el proposito de cada una.
+### Cambiado
+- `karate-config.js` selecciona la configuracion por `karate.env` (dev por defecto, qa).
+- JUnit alineado mediante `junit-bom` 5.11.4 (Jupiter y launcher sin versiones sueltas).
+
 ## [1.0.1] - 2026-12-01
 ### Corregido
 - CI: el resumen de resultados pasa a un script (`.github/scripts/karate_summary.py`) y el workflow queda mas simple.

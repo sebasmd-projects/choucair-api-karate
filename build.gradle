@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'co.com.choucair'
-version = '1.0.1'
+version = '1.1.0'
 
 java {
     toolchain {
@@ -18,8 +18,9 @@ repositories {
 dependencies {
     testImplementation 'io.karatelabs:karate-junit5:1.5.2'
     testImplementation 'net.datafaker:datafaker:3.0.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.withType(JavaCompile).configureEach {

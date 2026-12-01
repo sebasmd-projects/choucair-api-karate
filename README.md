@@ -11,9 +11,21 @@ Automatizacion de pruebas de API sobre [Restful-Booker](https://restful-booker.h
 | Java (Amazon Corretto) | 21 |
 | Gradle (wrapper) | 9.3.1 |
 | Karate (`io.karatelabs:karate-junit5`) | 1.5.2 |
-| JUnit Jupiter | 5.11.4 |
+| JUnit Jupiter (BOM `org.junit:junit-bom`) | 5.11.4 |
 | Datafaker (`net.datafaker:datafaker`) | 3.0.0 |
 | CI | GitHub Actions |
+
+## Dependencias
+
+Todas se declaran en `build.gradle` y se usan en el proyecto. Las versiones de JUnit se alinean con `platform('org.junit:junit-bom:5.11.4')`.
+
+| Dependencia | Alcance | Proposito |
+|---|---|---|
+| `io.karatelabs:karate-junit5:1.5.2` | testImplementation | Motor de Karate: features Gherkin, llamadas HTTP, validaciones y reportes. |
+| `net.datafaker:datafaker:3.0.0` | testImplementation | Datos aleatorios para las reservas (`DataGenerator`). |
+| `org.junit:junit-bom:5.11.4` | platform | Alinea las versiones de todos los artefactos JUnit. |
+| `org.junit.jupiter:junit-jupiter` | testImplementation | API y motor de JUnit 5 del runner `RestfulBookerTest`. |
+| `org.junit.platform:junit-platform-launcher` | testRuntimeOnly | Launcher que Gradle 9 necesita para ejecutar JUnit Platform. |
 
 ## Estructura
 
@@ -91,7 +103,7 @@ Tags disponibles: `@smoke`, `@regression`, `@auth`, `@get`, `@post`, `@put`, `@p
 ./gradlew clean test -Dkarate.threads=2        # hilos del runner paralelo (por defecto 4)
 ```
 
-`karate-config.js` define el `baseUrl` segun `karate.env`; para apuntar a otro servidor se agrega un bloque `if (env === '...')`.
+`karate-config.js` selecciona la configuracion segun `karate.env` (`dev` por defecto y `qa`; ambos apuntan hoy al mismo servicio publico, pero la estructura permite separarlos).
 
 ### Desde IntelliJ
 
@@ -109,7 +121,18 @@ El reporte estandar de Gradle queda en `build/reports/tests/test/index.html`.
 
 ## Integracion continua
 
-El workflow [`ci.yml`](.github/workflows/ci.yml) se ejecuta en GitHub Actions (`ubuntu-latest`) con Corretto 21 en cada `push` y `pull_request` a `main`, de forma manual (`workflow_dispatch`) y a diario (cron). Publica un resumen en la pagina del run y sube `build/karate-reports` como artefacto `karate-reports`.
+El workflow [`ci.yml`](.github/workflows/ci.yml) se ejecuta en GitHub Actions (`ubuntu-latest`) con Corretto 21 en cada `push` y `pull_request` a `main`, de forma manual (`workflow_dispatch`) y a diario (cron). Publica un resumen en la pagina del run y sube `build/karate-reports` como artefacto `karate-reports`. Incluye un paso "Información del ambiente" (versiones de Java, Gradle y SO) y ejecuta Gradle con `--no-daemon`.
+
+### Ejecucion manual con parametros
+
+En GitHub: **Actions > CI > Run workflow**, con los parametros:
+
+| Parametro | Valores | Efecto |
+|---|---|---|
+| `tags` | vacio (todas), `@smoke`, `@delete`, ... | Se pasa como `-Dkarate.options="--tags ..."` solo si no esta vacio. |
+| `environment` | `dev` (defecto), `qa` | Se pasa como `-Dkarate.env=...`. |
+
+En `push`, `pull_request` y `schedule` se ejecutan todas las pruebas en `dev`.
 
 ## Cobertura
 

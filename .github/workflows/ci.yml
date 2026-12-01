@@ -6,6 +6,20 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags de Karate a ejecutar (vacio = todas). Ej: @smoke, @delete'
+        required: false
+        type: string
+        default: ''
+      environment:
+        description: 'Ambiente (karate.env)'
+        required: true
+        type: choice
+        options:
+          - dev
+          - qa
+        default: dev
   schedule:
     - cron: '0 11 * * *'
 
@@ -30,8 +44,23 @@ jobs:
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Información del ambiente
+        run: |
+          java -version
+          ./gradlew --version
+          uname -a
+
       - name: Ejecutar pruebas
-        run: ./gradlew clean test
+        env:
+          KARATE_ENV: ${{ inputs.environment || 'dev' }}
+          KARATE_TAGS: ${{ inputs.tags }}
+        run: |
+          ARGS=(-Dkarate.env="$KARATE_ENV")
+          if [ -n "$KARATE_TAGS" ]; then
+            ARGS+=("-Dkarate.options=--tags $KARATE_TAGS")
+          fi
+          echo "Ambiente: $KARATE_ENV | Tags: ${KARATE_TAGS:-todas}"
+          ./gradlew clean test --no-daemon "${ARGS[@]}"
 
       - name: Publicar resumen
         if: always()
