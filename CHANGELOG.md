@@ -2,6 +2,12 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [1.0.0] - 2026-12-01
+### Agregado
+- README completo (stack, estructura, ejecucion por SO, tags, entorno, reportes, CI, cobertura).
+- Configuraciones de IntelliJ en `.run/` (todas las pruebas y una por tag).
+- Evidencia de ejecucion: 33 escenarios exitosos, 0 fallidos.
+
 ## [0.5.0] - 2026-12-01
 ### Agregado
 - Workflow de GitHub Actions `.github/workflows/ci.yml` (push/pull_request a `main`, `workflow_dispatch` y cron diario).
