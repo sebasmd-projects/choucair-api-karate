@@ -2,6 +2,12 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [0.3.0] - 2026-12-01
+### Agregado
+- `create-booking.feature`: POST /booking con datos aleatorios (Datafaker), plantilla JSON y Scenario Outline.
+- Validacion de schema de respuesta, datos enviados = recibidos y `bookingid` dinamico reutilizado en un GET posterior.
+- Escenario negativo: cuerpo sin campos obligatorios (500 del servicio).
+
 ## [0.2.0] - 2026-12-01
 ### Agregado
 - `auth.feature`: token valido y credenciales invalidas (`Bad credentials`) con Scenario Outline.
