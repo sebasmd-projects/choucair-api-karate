@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+}
+
+group = 'co.com.choucair'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'io.karatelabs:karate-junit5:1.5.2'
+    testImplementation 'net.datafaker:datafaker:3.0.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+sourceSets {
+    test {
+        resources {
+            srcDir 'src/test/java'
+            exclude '**/*.java'
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+    // Los features se ejecutan desde el runner JUnit 5 (RestfulBookerTest).
+    systemProperty 'karate.env', System.getProperty('karate.env', 'dev')
+    if (System.getProperty('karate.options')) {
+        systemProperty 'karate.options', System.getProperty('karate.options')
+    }
+    systemProperty 'karate.threads', System.getProperty('karate.threads', '4')
+    outputs.upToDateWhen { false }
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        showStandardStreams = false
+        exceptionFormat = 'full'
+    }
+}
