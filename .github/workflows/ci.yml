@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    name: Pruebas de API (Karate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 (Corretto)
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: 21
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ejecutar pruebas
+        run: ./gradlew clean test
+
+      - name: Publicar resumen
+        if: always()
+        run: |
+          {
+            echo "## Resultados de Karate"
+            f=build/karate-reports/karate-summary-json.txt
+            if [ -f "$f" ]; then
+              python3 - "$f" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          print("")
+          print("| Metrica | Valor |")
+          print("|---|---|")
+          print("| Features ejecutados | %d |" % (d.get("featuresPassed", 0) + d.get("featuresFailed", 0)))
+          print("| Escenarios exitosos | %d |" % d.get("scenariosPassed", 0))
+          print("| Escenarios fallidos | %d |" % d.get("scenariosfailed", 0))
+          print("| Entorno | %s |" % d.get("env", ""))
+          print("| Tiempo total (ms) | %d |" % d.get("elapsedTime", 0))
+          print("")
+          print("| Feature | Exitosos | Fallidos |")
+          print("|---|---|---|")
+          for x in d.get("featureSummary", []):
+              print("| %s | %s | %s |" % (x.get("packageQualifiedName", x.get("name", "")), x.get("passedCount", 0), x.get("failedCount", 0)))
+          PY
+            else
+              echo "No se genero el resumen de Karate."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: karate-reports
+          path: build/karate-reports
+          if-no-files-found: warn

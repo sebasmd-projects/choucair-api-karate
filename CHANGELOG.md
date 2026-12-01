@@ -2,6 +2,11 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [0.5.0] - 2026-12-01
+### Agregado
+- Workflow de GitHub Actions `.github/workflows/ci.yml` (push/pull_request a `main`, `workflow_dispatch` y cron diario).
+- Java 21 Corretto, cache de Gradle, resumen en `$GITHUB_STEP_SUMMARY` y reportes como artefacto.
+
 ## [0.4.0] - 2026-12-01
 ### Agregado
 - `update-booking.feature`: PUT (total) y PATCH (parcial) con token en `Cookie`, Scenario Outline por campo y 403 sin token o con token invalido.
