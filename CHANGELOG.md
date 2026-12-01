@@ -2,6 +2,13 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [0.4.0] - 2026-12-01
+### Agregado
+- `update-booking.feature`: PUT (total) y PATCH (parcial) con token en `Cookie`, Scenario Outline por campo y 403 sin token o con token invalido.
+- `delete-booking.feature`: DELETE 201 seguido de GET 404, 403 sin token y segundo DELETE (405).
+- `booking-lifecycle.feature`: flujo E2E crear, consultar, PUT, PATCH, DELETE y 404.
+- Token compartido con `callonce` dentro de cada feature.
+
 ## [0.3.0] - 2026-12-01
 ### Agregado
 - `create-booking.feature`: POST /booking con datos aleatorios (Datafaker), plantilla JSON y Scenario Outline.
