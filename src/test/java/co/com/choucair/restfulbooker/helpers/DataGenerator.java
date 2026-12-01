@@ -9,6 +9,7 @@ import net.datafaker.Faker;
 public final class DataGenerator {
 
     private static final Faker FAKER = new Faker();
+    private static final String[] NECESIDADES = {"Breakfast", "Dinner", "Late checkout", "Parking", "None"};
 
     private DataGenerator() {
     }
@@ -34,7 +35,7 @@ public final class DataGenerator {
         body.put("totalprice", FAKER.number().numberBetween(100, 1000));
         body.put("depositpaid", FAKER.bool().bool());
         body.put("bookingdates", dates);
-        body.put("additionalneeds", FAKER.options().option("Breakfast", "Dinner", "Late checkout", "Parking", "None"));
+        body.put("additionalneeds", NECESIDADES[FAKER.number().numberBetween(0, NECESIDADES.length)]);
         return body;
     }
 }
