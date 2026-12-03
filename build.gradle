@@ -3,11 +3,12 @@ plugins {
 }
 
 group = 'co.com.choucair'
-version = '1.1.0'
+version = '1.2.0'
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
+        vendor = JvmVendorSpec.AMAZON
     }
 }
 
@@ -45,6 +46,10 @@ test {
     }
     systemProperty 'karate.threads', System.getProperty('karate.threads', '4')
     outputs.upToDateWhen { false }
+    doLast {
+        def resumen = layout.buildDirectory.file('karate-reports/karate-summary.html').get().asFile
+        println "\nReporte Karate: ${resumen.toURI().toString().replaceFirst('^file:/+', 'file:///')}\n"
+    }
     testLogging {
         events 'passed', 'failed', 'skipped'
         showStandardStreams = false

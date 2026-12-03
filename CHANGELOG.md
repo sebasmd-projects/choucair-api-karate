@@ -2,6 +2,14 @@
 
 Formato basado en versionamiento semantico `MAYOR.MENOR.FIX`.
 
+## [1.2.0] - 2026-12-03
+### Agregado
+- Seccion "Inicio rapido (3 pasos)" en el README (clonar, abrir en IntelliJ, ejecutar) y solucion de problemas.
+- Plugin `org.gradle.toolchains.foojay-resolver-convention` 1.0.0 y `vendor = JvmVendorSpec.AMAZON`: Gradle descarga Amazon Corretto 21 si no esta instalado.
+- Al terminar la suite se imprime el enlace `file:///.../build/karate-reports/karate-summary.html` (runner y tarea `test`).
+### Cambiado
+- Configuraciones de IntelliJ renombradas ("▶ Ejecutar todas las pruebas", "Ejecutar pruebas @tag"); se eliminan `@auth` y `@regression`.
+
 ## [1.1.0] - 2026-12-01
 ### Agregado
 - Workflow `workflow_dispatch` con parametros `tags` (vacio = todas) y `environment` (dev/qa), pasados como `karate.options` y `karate.env`.

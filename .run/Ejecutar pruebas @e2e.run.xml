@@ -1,10 +1,10 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Pruebas @patch" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration default="false" name="Ejecutar pruebas @e2e" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
       <option name="executionName" />
       <option name="externalProjectPath" value="$PROJECT_DIR$" />
       <option name="externalSystemIdString" value="GRADLE" />
-      <option name="scriptParameters" value="-Dkarate.options=&quot;--tags @patch&quot;" />
+      <option name="scriptParameters" value="-Dkarate.options=&quot;--tags @e2e&quot;" />
       <option name="taskDescriptions">
         <list />
       </option>

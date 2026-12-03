@@ -1,10 +1,10 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Pruebas @delete" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration default="false" name="Ejecutar pruebas @smoke" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
       <option name="executionName" />
       <option name="externalProjectPath" value="$PROJECT_DIR$" />
       <option name="externalSystemIdString" value="GRADLE" />
-      <option name="scriptParameters" value="-Dkarate.options=&quot;--tags @delete&quot;" />
+      <option name="scriptParameters" value="-Dkarate.options=&quot;--tags @smoke&quot;" />
       <option name="taskDescriptions">
         <list />
       </option>

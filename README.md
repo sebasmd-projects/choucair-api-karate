@@ -4,6 +4,21 @@
 
 Automatizacion de pruebas de API sobre [Restful-Booker](https://restful-booker.herokuapp.com) con **Karate**, **JUnit 5** y **Gradle**. Cubre los metodos GET, POST, PUT, PATCH y DELETE, ademas de escenarios negativos, validacion de codigos HTTP, de estructura (schemas) y de datos, con datos dinamicos y reutilizacion de features.
 
+## Inicio rapido (3 pasos)
+
+1. **Clonar**: `git clone https://github.com/sebasmd-projects/choucair-api-karate.git`, o desde IntelliJ: *File → New → Project from Version Control* y pegar la URL.
+2. **Abrir en IntelliJ IDEA**: abrir la carpeta, elegir *Trust project* y esperar a que termine la sincronizacion de Gradle. Si no tienes Amazon Corretto 21, Gradle lo descarga solo (toolchain + `foojay-resolver`); no hay que configurar el JDK a mano.
+3. **Ejecutar**: en el desplegable de configuraciones elegir **"▶ Ejecutar todas las pruebas"** y pulsar *Run*. Alternativas: clic derecho en `RestfulBookerTest` → *Run*, o en la terminal `./gradlew clean test` (Windows: `gradlew.bat clean test`).
+
+**Donde ver el reporte**: al terminar la suite la consola imprime una linea `Reporte Karate: file:///.../build/karate-reports/karate-summary.html`; en IntelliJ basta un clic sobre ese enlace. Tambien esta en `build/karate-reports/karate-summary.html`.
+
+**Solucion de problemas**
+
+- *Gradle no encuentra o no descarga el JDK*: verifica conexion a internet/proxy (la descarga usa `api.foojay.io` y Corretto) o instala Corretto 21 manualmente y reintenta.
+- *IntelliJ no muestra las configuraciones*: abre la carpeta raiz como proyecto Gradle y espera la sincronizacion (*Reload All Gradle Projects*).
+- *Fallos 5xx o timeouts*: Restful-Booker es un servicio publico y a veces es lento; vuelve a ejecutar.
+- *Errores en Windows con comillas*: usa `"-Dkarate.options=--tags @smoke"` en PowerShell.
+
 ## Stack
 
 | Componente | Version |
@@ -57,7 +72,7 @@ Todas se declaran en `build.gradle` y se usan en el proyecto. Las versiones de J
 
 ## Prerrequisitos
 
-- **Amazon Corretto 21** (JDK) con `JAVA_HOME` apuntando a el.
+- **JDK 21**: no hace falta instalarlo; el toolchain de Gradle descarga Amazon Corretto 21 automaticamente si falta.
 - **Git**.
 - **IntelliJ IDEA** (opcional). El plugin **Karate** es opcional y solo aporta resaltado y ejecucion de `.feature` desde el IDE.
 - Acceso a internet hacia `https://restful-booker.herokuapp.com` y Maven Central.
@@ -107,7 +122,7 @@ Tags disponibles: `@smoke`, `@regression`, `@auth`, `@get`, `@post`, `@put`, `@p
 
 ### Desde IntelliJ
 
-La carpeta `.run/` incluye configuraciones compartidas ("Todas las pruebas" y una por tag, por ejemplo "Pruebas @smoke"). Aparecen automaticamente al abrir el proyecto como proyecto Gradle.
+La carpeta `.run/` incluye configuraciones compartidas: "▶ Ejecutar todas las pruebas" y una por tag ("Ejecutar pruebas @smoke", `@get`, `@post`, `@put`, `@patch`, `@delete`, `@e2e`). Aparecen automaticamente al abrir el proyecto como proyecto Gradle.
 
 ## Reportes
 
